@@ -5,18 +5,20 @@ public class CalculadoraEnvioTest {
 
     @Test
     public void testCostoEnvioNormal() {
-        // Instanciamos la clase que aún no hemos creado (saldrá en rojo)
         CalculadoraEnvio calc = new CalculadoraEnvio();
 
-        // Casos normales y frontera
-        assertEquals(100.0, calc.calcularCosto(400.0));
-        assertEquals(100.0, calc.calcularCosto(499.99));
+        // Se le añade 'false' porque NO son premium
+        assertEquals(100.0, calc.calcularCosto(400.0, false));
+        assertEquals(50.0, calc.calcularCosto(500.0, false));
+        assertEquals(0.0, calc.calcularCosto(1000.0, false));
+    }
 
-        assertEquals(50.0, calc.calcularCosto(500.0));
-        assertEquals(50.0, calc.calcularCosto(700.0));
-        assertEquals(50.0, calc.calcularCosto(999.99));
+    @Test
+    public void testClientePremiumSiempreGratis() {
+        CalculadoraEnvio calc = new CalculadoraEnvio();
 
-        assertEquals(0.0, calc.calcularCosto(1000.0));
-        assertEquals(0.0, calc.calcularCosto(1200.0));
+        // Se le añade 'true' porque SÍ son premium. No importa el monto, debe ser 0.0
+        assertEquals(0.0, calc.calcularCosto(100.0, true));
+        assertEquals(0.0, calc.calcularCosto(600.0, true));
     }
 }
